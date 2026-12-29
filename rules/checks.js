@@ -85,6 +85,19 @@ function validateTagBalance(str, report) {
   }
 }
 
+/**
+ * Check if a node is `undefined` or `null`, which both mean that there is no
+ * data. They are needed to pass a context: t('Hello', undefined, 'context')
+ * @param {object} node
+ * @returns {boolean}
+ */
+function isNullish(node) {
+  return (
+    (node.type === 'Identifier' && node.name === 'undefined') ||
+    (node.type === 'Literal' && node.raw === 'null')
+  )
+}
+
 const checksRule = {
   meta: {
     type: 'suggestion',
@@ -180,7 +193,8 @@ const checksRule = {
 
         // ── Validate data argument ───────────────────────────────────────────
         const dataIndex = argOrder.indexOf('data')
-        const dataArg = node.arguments[dataIndex]
+        const dataNode = node.arguments[dataIndex]
+        const dataArg = dataNode && !isNullish(dataNode) ? dataNode : undefined
         if (dataArg && dataArg.type !== 'ObjectExpression') {
           return context.report({
             node,

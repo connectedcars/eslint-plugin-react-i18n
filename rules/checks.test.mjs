@@ -38,6 +38,13 @@ const cases = {
     },
     { code: "t('Hello <user-name/>', { 'user-name': true })" },
     { code: "i18n.t('Hello {name}')" },
+    { code: "t('Hello', undefined, 'context')" },
+    { code: "t('Hello', null, 'context')" },
+    { code: "tn(1, 'One', 'Many {n}', undefined, 'context')" },
+    {
+      code: "t('Hello {locale}', undefined, 'context')",
+      options: [{ globalData: ['locale'] }],
+    },
   ],
   invalid: [
     { code: 't()', errors: 1 },
@@ -53,6 +60,8 @@ const cases = {
     { code: "t('Hello <b>', { b: true })", errors: 1 },
     { code: "t('Hello </b>', { b: true })", errors: 2 },
     { code: "tn(1, 'One', 'Many <b>', { b: true })", errors: 1 },
+    { code: "t('Hello {name}', undefined, 'context')", errors: 1 },
+    { code: "t('Hello {name}', null, 'context')", errors: 1 },
   ],
 }
 
